@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tasas de Frecuencia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Encabezado / Navbar -->
+    <header class="bg-indigo-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white/10 p-2.5 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 11h.01M12 7h.01M9 11h.01M12 14h.01M15 11h.01M15 14h.01M15 17h.01M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Calculadora de Tasas</h1>
+                    <p class="text-xs text-indigo-200">Herramienta estadística y epidemiológica avanzada</p>
+                </div>
+            </div>
+            <div class="text-xs bg-indigo-800/60 px-4 py-2 rounded-full border border-indigo-500/30 text-indigo-100 text-center sm:text-right">
+                Fórmula: <span class="font-mono text-white font-semibold">Tasa = (Casos / Población) × Unidad</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Sección de Plantillas Rápidas -->
+        <section class="mb-8">
+            <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                Plantillas y ejemplos rápidos de aplicación
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Tasa de Natalidad -->
+                <button onclick="cargarPlantilla(450, 35000, 1000, 'Tasa de Natalidad')" class="flex flex-col items-start p-4 bg-white hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 rounded-xl transition text-left group">
+                    <span class="text-indigo-600 font-semibold text-xs mb-1">Demografía</span>
+                    <span class="font-bold text-slate-800 text-sm group-hover:text-indigo-700 transition">Tasa Bruta de Natalidad</span>
+                    <span class="text-xs text-slate-500 mt-1">450 nacimientos en 35,000 habs. (Por 1,000)</span>
+                </button>
+                <!-- Incidencia de Enfermedad -->
+                <button onclick="cargarPlantilla(85, 120000, 100000, 'Incidencia de Enfermedad')" class="flex flex-col items-start p-4 bg-white hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 rounded-xl transition text-left group">
+                    <span class="text-emerald-600 font-semibold text-xs mb-1">Salud Pública</span>
+                    <span class="font-bold text-slate-800 text-sm group-hover:text-emerald-700 transition">Tasa de Incidencia</span>
+                    <span class="text-xs text-slate-500 mt-1">85 nuevos casos en 120,000 habs. (Por 100,000)</span>
+                </button>
+                <!-- Tasa de Desempleo -->
+                <button onclick="cargarPlantilla(14200, 185000, 100, 'Tasa de Desempleo')" class="flex flex-col items-start p-4 bg-white hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 rounded-xl transition text-left group">
+                    <span class="text-amber-600 font-semibold text-xs mb-1">Economía</span>
+                    <span class="font-bold text-slate-800 text-sm group-hover:text-amber-700 transition">Tasa de Desocupación</span>
+                    <span class="text-xs text-slate-500 mt-1">14,200 desempleados de 185,000 activos (Por 100)</span>
+                </button>
+                <!-- Tasa de Accidentabilidad -->
+                <button onclick="cargarPlantilla(15, 2500, 1000, 'Tasa de Accidentabilidad')" class="flex flex-col items-start p-4 bg-white hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 rounded-xl transition text-left group">
+                    <span class="text-rose-600 font-semibold text-xs mb-1">Seguridad Laboral</span>
+                    <span class="font-bold text-slate-800 text-sm group-hover:text-rose-700 transition">Tasa de Accidentes</span>
+                    <span class="text-xs text-slate-500 mt-1">15 accidentes en 2,500 trabajadores (Por 1,000)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Panel de Dos Columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Columna Izquierda: Formulario de Entrada (Lg: 5/12) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
+                <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm font-bold">1</span>
+                    Configuración del Indicador
+                </h3>
+
+                <form id="rateForm" onsubmit="calcularTasa(event)" class="space-y-6">
+                    <!-- Campo: Casos o Hechos -->
+                    <div>
+                        <label for="casos" class="block text-sm font-medium text-slate-700 mb-2">
+                            Hechos o Casos ocurridos
+                        </label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <input type="number" id="casos" name="casos" min="0" step="any" required placeholder="Ej: 45"
+                                class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg text-slate-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition sm:text-sm">
+                        </div>
+                        <p class="mt-1.5 text-xs text-slate-500">Cantidad total de eventos o incidentes observados.</p>
+                    </div>
+
+                    <!-- Campo: Población -->
+                    <div>
+                        <label for="poblacion" class="block text-sm font-medium text-slate-700 mb-2">
+                            Población o Grupo de riesgo total
+                        </label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                            <input type="number" id="poblacion" name="poblacion" min="0.00001" step="any" required placeholder="Ej: 10000"
+                                class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg text-slate-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition sm:text-sm">
+                        </div>
+                        <p class="mt-1.5 text-xs text-slate-500">El total de la población expuesta al hecho (no puede ser cero).</p>
+                    </div>
+
+                    <!-- Campo: Unidad de Medida / Multiplicador -->
+                    <div>
+                        <label for="unidad" class="block text-sm font-medium text-slate-700 mb-2">
+                            Unidad de Medida (Multiplicador)
+                        </label>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <button type="button" onclick="setUnidad(100, 'Porcentaje (%)')" class="unidad-btn py-2 px-3 border border-slate-200 hover:border-indigo-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-val="100">
+                                Por 100 (%)
+                            </button>
+                            <button type="button" onclick="setUnidad(1000, 'Por mil (‰)')" class="unidad-btn py-2 px-3 border border-slate-200 hover:border-indigo-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-val="1000">
+                                Por 1,000 (‰)
+                            </button>
+                            <button type="button" onclick="setUnidad(10000, 'Por 10 mil')" class="unidad-btn py-2 px-3 border border-slate-200 hover:border-indigo-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-val="10000">
+                                Por 10,000
+                            </button>
+                            <button type="button" onclick="setUnidad(100000, 'Por 100 mil')" class="unidad-btn py-2 px-3 border border-slate-200 hover:border-indigo-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-val="100000">
+                                Por 100,000
+                            </button>
+                        </div>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="text-slate-400 font-mono text-sm">✖</span>
+                            </div>
+                            <input type="number" id="unidad" name="unidad" min="1" required placeholder="Ej: 1000"
+                                class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg text-slate-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition sm:text-sm">
+                        </div>
+                        <p class="mt-1.5 text-xs text-slate-500">Valor multiplicador usado para normalizar y hacer entendible el indicador.</p>
+                    </div>
+
+                    <!-- Mensajes de Error Alternativo (No Alerts) -->
+                    <div id="errorMessage" class="hidden p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded-r-lg text-sm transition">
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="reiniciarCalculadora()" class="w-1/3 py-3 px-4 border border-slate-300 text-slate-700 font-medium rounded-lg text-sm hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
+                            Limpiar
+                        </button>
+                        <button type="submit" class="w-2/3 py-3 px-4 bg-indigo-600 text-white font-medium rounded-lg text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 shadow-md shadow-indigo-600/10 transition flex justify-center items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 11h.01M12 7h.01M9 11h.01M12 14h.01M15 11h.01M15 14h.01M15 17h.01M12 17h.01" />
+                            </svg>
+                            Calcular Tasa
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Columna Derecha: Panel de Resultados y Análisis (Lg: 7/12) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Card Principal de Resultados -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="bg-slate-900 px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="text-sm font-semibold tracking-wider text-slate-400 uppercase flex items-center gap-2">
+                            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400 text-xs">2</span>
+                            Resultado Obtenido
+                        </h3>
+                        <span id="labelTasaActual" class="text-xs bg-indigo-500/10 text-indigo-300 font-semibold px-2.5 py-1 rounded-full border border-indigo-500/20">
+                            Pendiente de ingreso
+                        </span>
+                    </div>
+
+                    <!-- Estado Inicial / Vacío -->
+                    <div id="resultadoVacio" class="p-8 text-center py-16">
+                        <div class="mx-auto h-16 w-16 text-slate-300 flex items-center justify-center bg-slate-50 rounded-full mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-800">No hay cálculos aún</h4>
+                        <p class="text-sm text-slate-500 max-w-sm mx-auto mt-2">Completa el formulario a la izquierda o selecciona un ejemplo para generar la tasa automáticamente.</p>
+                    </div>
+
+                    <!-- Detalle de Resultados (Oculto al inicio) -->
+                    <div id="resultadoDetalle" class="hidden p-6 sm:p-8 space-y-8">
+                        <!-- Tasa Numérica Destacada -->
+                        <div class="text-center p-6 bg-indigo-50/50 rounded-2xl border border-indigo-100/50 relative overflow-hidden">
+                            <p class="text-xs text-indigo-600 font-bold tracking-widest uppercase mb-1">Tasa Resultante</p>
+                            <h2 id="valorTasa" class="text-4xl sm:text-5xl font-extrabold text-indigo-950 tracking-tight font-mono">0.00</h2>
+                            <p id="explicacionBreve" class="text-sm text-indigo-900/80 mt-2 font-medium">Casos por unidad de medida</p>
+                            
+                            <!-- Botón de copiar rápida -->
+                            <button onclick="copiarTasa()" class="absolute top-3 right-3 text-indigo-500 hover:text-indigo-700 bg-white shadow-sm hover:shadow border border-indigo-100 p-2 rounded-lg transition duration-150" title="Copiar Tasa">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-2 4h.01M9 16h.01M9 12h.01M13 12h3m-3 4h3" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Fórmula Paso a Paso -->
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Desglose de la Fórmula</h4>
+                            
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-6 bg-slate-50 p-5 rounded-xl border border-slate-200/60 text-sm">
+                                
+                                <!-- Paso 1: Fracción Inicial -->
+                                <div class="text-center md:text-left flex-1">
+                                    <div class="text-xs font-semibold text-slate-500 mb-1">Paso 1: Proporción</div>
+                                    <div class="inline-flex flex-col items-center">
+                                        <span id="formulaCasos" class="px-2 py-0.5 bg-slate-200/80 rounded font-semibold text-slate-800 font-mono">0</span>
+                                        <div class="w-full h-0.5 bg-slate-400 my-1"></div>
+                                        <span id="formulaPoblacion" class="px-2 py-0.5 bg-slate-200/80 rounded font-semibold text-slate-800 font-mono">0</span>
+                                    </div>
+                                    <div class="mt-2 text-xs text-slate-500 font-mono">
+                                        = <span id="formulaCociente" class="font-bold text-slate-800">0.000000</span>
+                                    </div>
+                                </div>
+
+                                <!-- Símbolo Multiplicación -->
+                                <div class="text-2xl font-bold text-slate-400">×</div>
+
+                                <!-- Paso 2: Multiplicador -->
+                                <div class="text-center md:text-left flex-1">
+                                    <div class="text-xs font-semibold text-slate-500 mb-1">Paso 2: Multiplicar</div>
+                                    <div class="text-base font-bold text-slate-800 font-mono bg-slate-200/80 px-3 py-1.5 rounded inline-block">
+                                        <span id="formulaMultiplicador">0</span>
+                                    </div>
+                                    <div class="text-xs text-slate-500 mt-2">Unidad de medida</div>
+                                </div>
+
+                                <!-- Símbolo de Igualdad -->
+                                <div class="text-2xl font-bold text-slate-400">=</div>
+
+                                <!-- Paso 3: Resultado final -->
+                                <div class="text-center md:text-left flex-1 bg-indigo-50 border border-indigo-100 p-3 rounded-lg">
+                                    <div class="text-xs font-semibold text-indigo-700 mb-1">Paso 3: Tasa Final</div>
+                                    <div class="text-lg font-bold text-indigo-950 font-mono">
+                                        <span id="formulaTasaFinal">0</span>
+                                    </div>
+                                    <div class="text-[11px] text-indigo-600 mt-1">Valor por unidad</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interpretación Semántica Dinámica -->
+                        <div class="border-t border-slate-100 pt-6">
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Interpretación Estadística</h4>
+                            <div class="bg-indigo-50/30 border-l-4 border-indigo-600 p-4 rounded-r-xl">
+                                <p id="textoInterpretacion" class="text-sm text-slate-700 leading-relaxed">
+                                    Cargando interpretación descriptiva del análisis realizado...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Cálculos -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Historial Reciente
+                        </h3>
+                        <button onclick="limpiarHistorial()" class="text-xs text-slate-400 hover:text-rose-600 font-semibold transition flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            Borrar historial
+                        </button>
+                    </div>
+
+                    <div class="divide-y divide-slate-100 max-h-60 overflow-y-auto" id="listaHistorial">
+                        <!-- Estado vacío del historial -->
+                        <div id="historialVacio" class="p-6 text-center text-sm text-slate-500">
+                            No se han guardado cálculos todavía en esta sesión.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Info Footer Sección -->
+    <section class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">¿Por qué usar tasas?</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    A diferencia de los valores absolutos, las tasas permiten realizar comparaciones justas entre distintas poblaciones, independientemente de su tamaño absoluto, facilitando el análisis epidemiológico y demográfico.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">La importancia del Multiplicador</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Elegir el multiplicador adecuado (100, 1,000, 100,000) nos ayuda a expresar valores decimales pequeños como números enteros fáciles de digerir y transmitir en informes o publicaciones científicas.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="font-bold text-slate-900 text-sm">Tipos comunes de tasas</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    <strong>Tasa de Incidencia:</strong> Casos nuevos de una enfermedad. <br>
+                    <strong>Tasa de Mortalidad:</strong> Defunciones totales. <br>
+                    <strong>Tasa de Letalidad:</strong> Defunciones entre quienes padecen la enfermedad.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer de Copyright -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            &copy; 2026 Calculadora de Tasas Pro. Todos los derechos reservados. Desarrollado con rigurosidad estadística.
+        </div>
+    </footer>
+
+    <!-- JavaScript Section -->
+    <script>
+        // Arreglo global para almacenar historial en sesión
+        let historialCalculos = [];
+
+        // Al iniciar la aplicación, cargar historial de localStorage si existe
+        window.onload = function() {
+            const histGuardado = localStorage.getItem('historial_tasas');
+            if (histGuardado) {
+                historialCalculos = JSON.parse(histGuardado);
+                renderizarHistorial();
+            }
+        };
+
+        /**
+         * Permite cambiar la unidad de medida usando los botones rápidos.
+         */
+        function setUnidad(valor, etiqueta) {
+            const inputUnidad = document.getElementById('unidad');
+            inputUnidad.value = valor;
+
+            // Quitar clase activa de todos los botones de unidad
+            document.querySelectorAll('.unidad-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'border-indigo-500', 'text-indigo-700');
+                btn.classList.add('border-slate-200', 'text-slate-700', 'hover:bg-slate-50');
+            });
+
+            // Añadir clase activa al correspondiente seleccionado
+            const targetButton = Array.from(document.querySelectorAll('.unidad-btn')).find(
+                btn => parseInt(btn.getAttribute('data-val')) === valor
+            );
+            if (targetButton) {
+                targetButton.classList.remove('border-slate-200', 'text-slate-700', 'hover:bg-slate-50');
+                targetButton.classList.add('bg-indigo-50', 'border-indigo-500', 'text-indigo-700');
+            }
+        }
+
+        /**
+         * Carga una de las plantillas de ejemplo predeterminadas.
+         */
+        function cargarPlantilla(casos, poblacion, unidad, etiqueta) {
+            document.getElementById('casos').value = casos;
+            document.getElementById('poblacion').value = poblacion;
+            setUnidad(unidad);
+
+            // Ejecutar el cálculo directamente
+            procesarCalculo(casos, poblacion, unidad, etiqueta);
+        }
+
+        /**
+         * Manejador del submit del formulario.
+         */
+        function calcularTasa(event) {
+            event.preventDefault();
+            
+            const casos = parseFloat(document.getElementById('casos').value);
+            const poblacion = parseFloat(document.getElementById('poblacion').value);
+            const unidad = parseFloat(document.getElementById('unidad').value);
+
+            procesarCalculo(casos, poblacion, unidad, 'Cálculo Personalizado');
+        }
+
+        /**
+         * Procesa el cálculo matemático de la tasa de frecuencia, actualiza la UI e ingresa el log al historial.
+         */
+        function procesarCalculo(casos, poblacion, unidad, etiqueta) {
+            const divError = document.getElementById('errorMessage');
+            divError.classList.add('hidden');
+            divError.innerText = '';
+
+            // Validaciones
+            if (isNaN(casos) || casos < 0) {
+                mostrarError("La cantidad de hechos o casos debe ser un número igual o mayor a cero.");
+                return;
+            }
+            if (isNaN(poblacion) || poblacion <= 0) {
+                mostrarError("La población debe ser un número estrictamente mayor que cero (0). No es posible dividir por cero.");
+                return;
+            }
+            if (isNaN(unidad) || unidad <= 0) {
+                mostrarError("La unidad de medida (multiplicador) debe ser un número mayor a cero.");
+                return;
+            }
+
+            // Operación matemática principal
+            const proporcion = casos / poblacion;
+            const tasa = proporcion * unidad;
+
+            // Formatear tasa para la vista principal
+            // Si la tasa es extremadamente pequeña, usar notación científica o más decimales, de lo contrario un estándar de 4 decimales
+            let tasaFormateada = tasa;
+            if (tasa % 1 === 0) {
+                tasaFormateada = tasa.toLocaleString('es-ES', { maximumFractionDigits: 0 });
+            } else {
+                tasaFormateada = tasa.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+            }
+
+            // Mostrar secciones de resultados
+            document.getElementById('resultadoVacio').classList.add('hidden');
+            document.getElementById('resultadoDetalle').classList.remove('hidden');
+
+            // Actualizar datos de resultados principal
+            document.getElementById('valorTasa').innerText = tasaFormateada;
+            document.getElementById('labelTasaActual').innerText = etiqueta;
+
+            // Actualizar explicaciones por unidad de medida
+            let unidadTexto = `por cada ${unidad.toLocaleString('es-ES')} unidades/personas`;
+            if (unidad === 100) unidadTexto = "por cada 100 personas u objetos (Porcentaje)";
+            if (unidad === 1000) unidadTexto = "por cada 1,000 habitantes/elementos (Por mil)";
+            if (unidad === 10000) unidadTexto = "por cada 10,000 habitantes/elementos";
+            if (unidad === 100000) unidadTexto = "por cada 100,000 habitantes/elementos";
+            document.getElementById('explicacionBreve').innerText = `Casos expresados ${unidadTexto}`;
+
+            // Actualizar desglose paso a paso de la fórmula
+            document.getElementById('formulaCasos').innerText = casos.toLocaleString('es-ES');
+            document.getElementById('formulaPoblacion').innerText = poblacion.toLocaleString('es-ES');
+            document.getElementById('formulaCociente').innerText = proporcion.toFixed(8);
+            document.getElementById('formulaMultiplicador').innerText = unidad.toLocaleString('es-ES');
+            document.getElementById('formulaTasaFinal').innerText = tasaFormateada;
+
+            // Generar interpretación contextual interactiva
+            generarInterpretacion(casos, poblacion, unidad, tasaFormateada, unidadTexto, etiqueta);
+
+            // Guardar en el Historial de Sesión
+            guardarHistorial(etiqueta, casos, poblacion, unidad, tasaFormateada);
+        }
+
+        /**
+         * Muestra un banner de error interno elegante en lugar de usar alert().
+         */
+        function mostrarError(mensaje) {
+            const divError = document.getElementById('errorMessage');
+            divError.innerText = mensaje;
+            divError.classList.remove('hidden');
+            // Desplazar suavemente hasta el error
+            divError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /**
+         * Genera un párrafo analítico y contextualizado según las cifras proporcionadas.
+         */
+        function generarInterpretacion(casos, poblacion, unidad, tasaFormateada, unidadTexto, etiqueta) {
+            const parrafo = document.getElementById('textoInterpretacion');
+            const casosS = casos === 1 ? 'hecho registrado' : 'hechos registrados';
+            
+            let interpretacionStr = `Tras analizar los datos ingresados para <strong>"${etiqueta}"</strong>, de un universo total de <strong>${poblacion.toLocaleString('es-ES')}</strong> individuos o elementos en riesgo, se documentaron <strong>${casos.toLocaleString('es-ES')}</strong> ${casosS}. <br><br>`;
+            interpretacionStr += `Esto representa una tasa calculada de <strong>${tasaFormateada}</strong> casos ocurridos <strong>${unidadTexto}</strong> analizados. `;
+            interpretacionStr += `En términos conceptuales, de mantenerse la misma frecuencia relativa del indicador en un grupo representativo estandarizado de la misma magnitud, se esperaría registrar exactamente ese volumen proporcional de casos.`;
+
+            parrafo.innerHTML = interpretacionStr;
+        }
+
+        /**
+         * Agrega un nuevo registro al historial y lo guarda de forma persistente.
+         */
+        function guardarHistorial(etiqueta, casos, poblacion, unidad, resultado) {
+            const nuevoCalculo = {
+                id: Date.now(),
+                fecha: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                etiqueta: etiqueta,
+                casos: casos,
+                poblacion: poblacion,
+                unidad: unidad,
+                resultado: resultado
+            };
+
+            // Almacenar al inicio del array
+            historialCalculos.unshift(nuevoCalculo);
+
+            // Limitar longitud del historial a 10 elementos
+            if (historialCalculos.length > 10) {
+                historialCalculos.pop();
+            }
+
+            // Persistir
+            localStorage.setItem('historial_tasas', JSON.stringify(historialCalculos));
+            renderizarHistorial();
+        }
+
+        /**
+         * Renderiza el historial de cálculos almacenados en el DOM.
+         */
+        function renderizarHistorial() {
+            const contenedorHist = document.getElementById('listaHistorial');
+            const placeholderHist = document.getElementById('historialVacio');
+
+            if (historialCalculos.length === 0) {
+                contenedorHist.innerHTML = '';
+                placeholderHist.classList.remove('hidden');
+                contenedorHist.appendChild(placeholderHist);
+                return;
+            }
+
+            placeholderHist.classList.add('hidden');
+            contenedorHist.innerHTML = '';
+
+            historialCalculos.forEach((calc) => {
+                const item = document.createElement('div');
+                item.className = "p-4 hover:bg-slate-50 transition flex items-center justify-between text-sm gap-4";
+                item.innerHTML = `
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-semibold text-slate-800 truncate">${calc.etiqueta}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">${calc.fecha}</span>
+                        </div>
+                        <div class="text-xs text-slate-500 truncate">
+                            (${calc.casos.toLocaleString('es-ES')} / ${calc.poblacion.toLocaleString('es-ES')}) × ${calc.unidad.toLocaleString('es-ES')}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-md">
+                            ${calc.resultado}
+                        </span>
+                        <button onclick="cargarHistorialElemento(${calc.id})" class="text-slate-400 hover:text-indigo-600 p-1.5 rounded hover:bg-slate-100 transition" title="Cargar este cálculo">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15.89M9 11l3 3L21 4" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                contenedorHist.appendChild(item);
+            });
+        }
+
+        /**
+         * Permite recargar en los inputs un cálculo guardado del historial.
+         */
+        function cargarHistorialElemento(id) {
+            const encontrado = historialCalculos.find(c => c.id === id);
+            if (encontrado) {
+                document.getElementById('casos').value = encontrado.casos;
+                document.getElementById('poblacion').value = encontrado.poblacion;
+                setUnidad(encontrado.unidad);
+                procesarCalculo(encontrado.casos, encontrado.poblacion, encontrado.unidad, encontrado.etiqueta);
+            }
+        }
+
+        /**
+         * Elimina de forma completa el almacenamiento del historial.
+         */
+        function limpiarHistorial() {
+            historialCalculos = [];
+            localStorage.removeItem('historial_tasas');
+            renderizarHistorial();
+        }
+
+        /**
+         * Reinicia los inputs de la calculadora a su estado original sin recargar.
+         */
+        function reiniciarCalculadora() {
+            document.getElementById('rateForm').reset();
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('resultadoDetalle').classList.add('hidden');
+            document.getElementById('resultadoVacio').classList.remove('hidden');
+
+            // Quitar clase activa de los botones de unidad
+            document.querySelectorAll('.unidad-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'border-indigo-500', 'text-indigo-700');
+                btn.classList.add('border-slate-200', 'text-slate-700', 'hover:bg-slate-50');
+            });
+        }
+
+        /**
+         * Copia la tasa actual resultante al portapapeles de manera segura usando execCommand como fallback óptimo.
+         */
+        function copiarTasa() {
+            const tasaElement = document.getElementById('valorTasa');
+            if (!tasaElement) return;
+
+            const tempInput = document.createElement("textarea");
+            tempInput.value = tasaElement.innerText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                const exitoso = document.execCommand('copy');
+                if (exitoso) {
+                    // Mostrar retroalimentación efímera o un aviso sin alert
+                    const btnCopiar = document.querySelector('[title="Copiar Tasa"]');
+                    const originalIcon = btnCopiar.innerHTML;
+                    
+                    // Cambiar temporalmente a ícono de check de éxito
+                    btnCopiar.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    `;
+                    btnCopiar.classList.add('border-emerald-200', 'bg-emerald-50');
+                    
+                    setTimeout(() => {
+                        btnCopiar.innerHTML = originalIcon;
+                        btnCopiar.classList.remove('border-emerald-200', 'bg-emerald-50');
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Error al intentar copiar al portapapeles', err);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
